@@ -1,3 +1,4 @@
+import type { JSX } from 'react'
 import { Link } from '@chakra-ui/react'
 
 export type Company = 'Deloitte' | 'SCG' | 'Blotocol'
@@ -94,7 +95,6 @@ export const Experiences: {
       <>
         Worked on maintaining{' '}
         <Link
-          variant="primaryLink"
           href="https://www.westfield.com.au/"
           target="_blank"
           rel="noreferrer"

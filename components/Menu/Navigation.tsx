@@ -1,25 +1,25 @@
 import { memo, useCallback } from 'react'
 import {
   Container,
-  Button,
   Flex,
   Box,
   IconButton,
-  useColorMode,
-  useColorModeValue,
   useBreakpointValue,
 } from '@chakra-ui/react'
-import { MoonIcon, SunIcon } from '@chakra-ui/icons'
+import { LinkButton } from 'components/ui/link-button'
+import { useColorMode, useColorModeValue } from 'components/ui/color-mode'
+import { BsSun as SunIcon, BsMoon as MoonIcon } from 'react-icons/bs'
 import { motion, useCycle } from 'framer-motion'
 import styles from './styles.module.css'
 import MobileMenu from './toggle'
 import { ThemeMode, mobileBreakpointsMap } from 'config/theme'
-import { easing, menuAnim } from 'config/animations'
+import { menuAnim } from 'config/animations'
 import useScrollDirection, { ScrollDirection } from 'hooks/useScrollDirection'
+
+const MotionContainer = motion.create(Container)
 
 const Navigation = () => {
   const { toggleColorMode, colorMode } = useColorMode()
-  const MotionContainer = motion(Container)
   const [isOpen, toggleOpen] = useCycle(false, true)
   const isMobile = useBreakpointValue(mobileBreakpointsMap)
   const menuButtonSize = useBreakpointValue({
@@ -38,7 +38,7 @@ const Navigation = () => {
   const btnClassName = `${styles.blogBtn} ${!IsDark && styles.dark}`
   const Icon = IsDark ? SunIcon : MoonIcon
   const onMenuItemClick = useCallback(
-    (e) => {
+    (e: React.MouseEvent) => {
       e.stopPropagation()
       if (isMobile) {
         toggleOpen()
@@ -61,11 +61,12 @@ const Navigation = () => {
         <IconButton
           aria-label="Color Mode"
           variant="ghost"
-          icon={<Icon />}
           boxShadow="none"
           onClick={toggleColorMode}
           padding={0}
-        />
+        >
+          <Icon />
+        </IconButton>
         <MobileMenu isDarkMode={IsDark} toggle={toggleOpen} isOpen={isOpen} />
       </Box>
 
@@ -87,14 +88,15 @@ const Navigation = () => {
             !isMobile && scrollDirection === ScrollDirection.Down
               ? '12%'
               : '100%',
-          top: !isOpen && isMobile && '-100vh',
-          opacity: !isOpen && isMobile && '0',
-          left: isOpen && isMobile && 0,
+          // Resolve to undefined (omitted) when false so server and client
+          // render the same style string — avoids React hydration mismatches.
+          top: !isOpen && isMobile ? '-100vh' : undefined,
+          opacity: !isOpen && isMobile ? 0 : undefined,
+          left: isOpen && isMobile ? 0 : undefined,
         }}
-        borderColor={isOpen && isMobile && borderColor}
-        borderBottomWidth={isOpen && isMobile && '1px'}
-        paddingBottom={isOpen && isMobile && '1px'}
-        ease={easing}
+        borderColor={isOpen && isMobile ? borderColor : undefined}
+        borderBottomWidth={isOpen && isMobile ? '1px' : undefined}
+        paddingBottom={isOpen && isMobile ? '1px' : undefined}
         variants={menuAnim}
         marginTop={0}
         paddingTop={1}
@@ -120,7 +122,7 @@ const Navigation = () => {
             width={{ base: '100%', lg: 'auto' }}
             textAlign={{ base: 'center', lg: 'left' }}
           >
-            <Button
+            <LinkButton
               fontWeight="light"
               variant="ghost"
               fontSize={menuButtonSize}
@@ -128,20 +130,19 @@ const Navigation = () => {
               className={btnClassName}
               padding={2}
               marginX={2}
-              as="a"
               href={isMobile ? '#aboutMe' : '#'}
               rel="noreferrer"
               onClick={onMenuItemClick}
             >
               About
-            </Button>
+            </LinkButton>
           </Box>
           <Box
             width={{ base: '100%', lg: 'auto' }}
             textAlign={{ base: 'center', lg: 'left' }}
             marginY={{ base: 2, lg: 0 }}
           >
-            <Button
+            <LinkButton
               fontWeight="light"
               variant="ghost"
               fontSize={menuButtonSize}
@@ -149,20 +150,19 @@ const Navigation = () => {
               className={btnClassName}
               padding={2}
               marginX={2}
-              as="a"
               href="#jobs"
               rel="noreferrer"
               onClick={onMenuItemClick}
             >
               Experience
-            </Button>
+            </LinkButton>
           </Box>
           <Box
             width={{ base: '100%', lg: 'auto' }}
             textAlign={{ base: 'center', lg: 'left' }}
             marginY={{ base: 2, lg: 0 }}
           >
-            <Button
+            <LinkButton
               fontWeight="light"
               variant="ghost"
               fontSize={menuButtonSize}
@@ -170,20 +170,19 @@ const Navigation = () => {
               className={btnClassName}
               padding={2}
               marginX={2}
-              as="a"
               href="#works"
               rel="noreferrer"
               onClick={onMenuItemClick}
             >
               Works
-            </Button>
+            </LinkButton>
           </Box>
           <Box
             width={{ base: '100%', lg: 'auto' }}
             textAlign={{ base: 'center', lg: 'left' }}
             marginY={{ base: 2, lg: 0 }}
           >
-            <Button
+            <LinkButton
               fontWeight="light"
               variant="ghost"
               fontSize={menuButtonSize}
@@ -191,13 +190,12 @@ const Navigation = () => {
               className={btnClassName}
               padding={2}
               marginX={2}
-              as="a"
               href="#contact"
               rel="noreferrer"
               onClick={onMenuItemClick}
             >
               Contact
-            </Button>
+            </LinkButton>
           </Box>
           {!isMobile && (
             <Box>
@@ -205,10 +203,11 @@ const Navigation = () => {
                 marginX={1}
                 aria-label="Color Mode"
                 variant="ghost"
-                icon={<Icon />}
                 boxShadow="none"
                 onClick={toggleColorMode}
-              />
+              >
+                <Icon />
+              </IconButton>
             </Box>
           )}
         </Flex>

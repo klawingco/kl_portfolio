@@ -1,4 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
+import type { JSX } from 'react'
 import {
   Grid,
   GridItem,
@@ -28,9 +29,9 @@ const Portfolio = ({ articles }: { articles: Article[] }): JSX.Element => {
     base: '5',
     md: '14',
     lg: '14',
-    xl: 0,
+    xl: '0',
   })
-  const paddTop = useBreakpointValue({ base: '20', sm: 20, md: 20 })
+  const paddTop = useBreakpointValue({ base: '20', sm: '20', md: '20' })
   return (
     <>
       <Script
@@ -78,7 +79,7 @@ const Portfolio = ({ articles }: { articles: Article[] }): JSX.Element => {
           colSpan={{ base: 1, sm: 2, md: 2, lg: 3, xl: 3 }}
           overflow="hidden"
         >
-          <Stack w="100" spacing={24}>
+          <Stack w="100" gap={24}>
             <FadeInLayout>
               <Box
                 id="aboutMe"
@@ -153,12 +154,25 @@ const Portfolio = ({ articles }: { articles: Article[] }): JSX.Element => {
 }
 
 export async function getStaticProps() {
-  const res = await fetch('https://dev.to/api/articles?username=klawingco')
-  const articles = await res.json()
+  let articles: Article[] = []
+  try {
+    const res = await fetch('https://dev.to/api/articles?username=klawingco')
+    if (res.ok) {
+      const data = await res.json()
+      if (Array.isArray(data)) {
+        articles = data
+      }
+    }
+  } catch {
+    // dev.to is unavailable at build time — fall back to an empty list rather
+    // than failing the whole build.
+  }
   return {
     props: {
       articles,
     },
+    // Re-fetch the article list at most once per hour (ISR).
+    revalidate: 3600,
   }
 }
 

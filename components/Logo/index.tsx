@@ -1,15 +1,17 @@
 import { memo, useState } from 'react'
-import { useColorMode, Image, useBreakpointValue } from '@chakra-ui/react'
+import { Image, useBreakpointValue } from '@chakra-ui/react'
+import { useColorMode } from 'components/ui/color-mode'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import styles from './styles.module.css'
 import { ThemeMode, mobileBreakpointsMap } from 'config/theme'
 import { simpleOpacity } from 'config/animations'
 
+const MotionImage = motion.create(Image)
+
 const Logo = () => {
   const { colorMode } = useColorMode()
   const [isLogoLoaded, setLogoLoaded] = useState(false)
-  const MotionImage = motion(Image)
   const isMobile = useBreakpointValue(mobileBreakpointsMap)
   return (
     <AnimatePresence>
@@ -21,7 +23,6 @@ const Logo = () => {
             objectFit="cover"
             src="./logo.png"
             alt="KL Lawingco Logo"
-            fallbackSrc="./logo.png"
             variants={simpleOpacity}
             initial="initial"
             animate={isLogoLoaded && 'animate'}
@@ -34,7 +35,6 @@ const Logo = () => {
             boxSize={isMobile ? '30px' : '50px'}
             objectFit="cover"
             src="./logo_light.png"
-            fallbackSrc="./logo_light.png"
             alt="KL Lawingco Logo"
             variants={simpleOpacity}
             initial="initial"

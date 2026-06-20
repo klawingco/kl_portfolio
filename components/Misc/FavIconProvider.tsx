@@ -1,4 +1,5 @@
-import { useColorMode } from '@chakra-ui/react'
+import type { JSX } from 'react'
+import { useColorMode } from 'components/ui/color-mode'
 import Head from 'next/head'
 
 const FavIconProvider = ({ children }: { children: JSX.Element }) => {

@@ -3,13 +3,13 @@ import {
   Heading,
   Text,
   Button,
-  useColorMode,
   Container,
   Link,
   Box,
   Icon,
   useBreakpointValue,
 } from '@chakra-ui/react'
+import { useColorMode } from 'components/ui/color-mode'
 import { motion } from 'framer-motion'
 import styles from './styles.module.css'
 import {
@@ -20,15 +20,20 @@ import {
   scaleUp,
 } from 'config/animations'
 import { SocialMedias } from 'config/sidebar'
+
+const MotionHeading = motion.create(Heading)
+const MotionText = motion.create(Text)
+const MotionStack = motion.create(Stack)
+// `as="a"` renders an anchor at runtime; Chakra 3 types don't infer the
+// polymorphic anchor props (href/target) through motion.create(), so this is cast.
+ 
+const MotionButton: any = motion.create(Button)
+const MotionBox = motion.create(Box)
+
 const Sidebar = () => {
   const { colorMode } = useColorMode()
   const display = useBreakpointValue({ base: 'none', lg: 'block' })
-  const surNameSize = useBreakpointValue({ base: '3xl', md: '4xl' })
-  const MotionHeading = motion(Heading)
-  const MotionText = motion(Text)
-  const MotionStack = motion(Stack)
-  const MotionButton = motion(Button)
-  const MotionBox = motion(Box)
+  const surNameSize = useBreakpointValue({ base: '6xl', md: '7xl' } as const)
 
   return (
     <MotionBox
@@ -54,18 +59,18 @@ const Sidebar = () => {
         display={{ xl: 'flex' }}
         alignItems={{ xl: 'center' }}
       >
-        <MotionStack variants={stagger} spacing={6} w="100">
+        <MotionStack variants={stagger} gap={3} w="100">
           <MotionText
             variants={fadeInUp}
-            delay={1}
-            variant="accent"
+            color="kl.accent"
             fontWeight="light"
           >
             Ohh you found me?. Howdy! I am
           </MotionText>
           <MotionHeading
             as="h1"
-            size="2xl"
+            size="5xl"
+            lineHeight={1}
             paddingRight={{ lg: '20' }}
             textTransform="uppercase"
             variants={fadeInUp}
@@ -75,7 +80,8 @@ const Sidebar = () => {
           <MotionHeading
             as="h2"
             size={surNameSize}
-            variant="emphasis"
+            lineHeight={1}
+            color="kl.emphasis"
             className={styles.marginTopForce}
             textTransform="uppercase"
             variants={letterSpace}
@@ -96,7 +102,7 @@ const Sidebar = () => {
           <MotionHeading
             as="h3"
             size="md"
-            variant="emphasis"
+            color="kl.emphasis"
             className={styles.marginTopSmall}
             variants={fadeInUp}
           >
@@ -104,14 +110,14 @@ const Sidebar = () => {
           </MotionHeading>
 
           <MotionText
-            variant="description"
+            color="kl.description"
             fontSize="small"
             paddingRight={{ lg: '12' }}
             variants={fadeInUp}
             maxWidth={{ base: '100%', lg: '80%' }}
           >
             Hey! How nice of you to look at my personal site,
-            <Text variant="emphasis" as="span">
+            <Text color="kl.emphasis" as="span">
               {' '}
               Thank you!
             </Text>
@@ -136,10 +142,10 @@ const Sidebar = () => {
             Get in touch!
           </MotionButton>
 
-          <MotionBox d="flex" variants={simpleOpacity}>
+          <MotionBox display="flex" variants={simpleOpacity}>
             {SocialMedias.map((socMedia) => (
               <Link
-                variant="description"
+                color="kl.description"
                 key={socMedia.label}
                 aria-label={socMedia.label}
                 rel="noreferrer"

@@ -17,11 +17,14 @@ const useScrollDirection = (
   const [isInitialized, setIsInitialized] = useState(false)
 
   useEffect(() => {
-    const avatarContainer = document.querySelector('#klAvatar') as HTMLElement
-    const avatarScrollY =
-      avatarContainer?.offsetTop +
-      avatarContainer.clientHeight -
-      AVATAR_PADD_OFFSET
+    const avatarContainer = document.querySelector('#klAvatar') as HTMLElement | null
+    // Guard: under React 18 StrictMode the effect can run before #klAvatar is
+    // mounted (or after it unmounts on the double-invoke), so fall back to 0.
+    const avatarScrollY = avatarContainer
+      ? avatarContainer.offsetTop +
+        avatarContainer.clientHeight -
+        AVATAR_PADD_OFFSET
+      : 0
     const threshold = 10
     let lastScrollY = window.scrollY || 0
 
@@ -66,8 +69,10 @@ const useScrollDirection = (
       window?.addEventListener('scroll', onScroll)
     }
 
-    // Fallback for initial load
+    // Fallback for initial load — a one-shot guarded by isInitialized, so it
+    // does not cause the cascading re-renders the rule warns about.
     if (!isMobile && !isInitialized && lastScrollY > avatarScrollY) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setScrollDir(ScrollDirection.Down)
       setIsInitialized(true)
     }
